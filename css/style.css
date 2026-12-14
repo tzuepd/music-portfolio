@@ -1,0 +1,609 @@
+/* FONTS */
+
+.redaction-20-regular {
+  font-family: "Redaction 20", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.redaction-20-bold {
+  font-family: "Redaction 20", serif;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.redaction-20-regular-italic {
+  font-family: "Redaction 20", serif;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.container-fluid {
+    padding-left: 0;
+    padding-right: 0;
+    overflow-x: hidden;
+}
+
+.bellefair-regular {
+  font-family: "Bellefair", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Make the page fill the viewport and push the footer to the bottom */
+html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Lets the spacer container stretch to fill leftover screen height */
+.spacer-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* GRID STARTING LAYOUT */
+
+
+
+/* For debugging ^^^ */
+
+#nav-style {
+    position: relative;
+    background-color: #EAE0D5;
+}
+
+/*  Grain overlay on nav-bar */
+#nav-style::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    opacity: 0.30;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.10' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+.nav-link {
+    color: #5E503F;
+    font-family: "Bellefair", serif;
+    font-size: 16pt;
+    margin: 5px 0 0 5px;
+    width: 115px;
+}
+
+.nav-link:hover{
+    background-color: #22333B;
+    color: #EAE0D5;
+}
+
+.nav-link.active {
+    background-color: #C6AC8F;
+}
+
+.hero-style {
+    position: relative;
+    /* Layers a semi-transparent black tint on top of image */
+    background-image: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25)),
+    url(../img/hero_image.jpg);
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    aspect-ratio: 16 / 9;
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding-bottom: 10%;
+}
+
+/* TEXT */
+.hero-style h1{
+    position: relative;
+    z-index: 1;
+    font-size: 50pt;
+    color: #F4C430;
+    font-family: "Redaction 20", serif;
+    -webkit-text-stroke: 3px #111111; /* adds border to letters! */
+    paint-order: stroke fill; 
+}
+
+/* Film grain layer */
+.hero-style::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.30; /* Adjust between 0.10 (subtle) and 0.40 (heavy grain) */
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* VINYL VISUALIZER */
+
+#long-play-style {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+    background-color: #EAE0D5;
+}
+
+.vinyl-wrapper {
+    position: relative;
+    width: 260px;
+    height: 260px;
+    /* JS can update --slide-out later (e.g., from 0px to 110px) */
+    --slide-out: 95px;
+    margin-right: var(--slide-out); /* Keeps the whole unit visually centered */
+}
+
+/* --- ALBUM SLEEVE --- */
+.album-sleeve {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #2b2d42 0%, #1a1b26 100%);
+    border-radius: 4px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+}
+
+/* Subtle worn-edge spine crease on the left */
+.sleeve-spine {
+    position: absolute;
+    top: 0;
+    left: 10px;
+    bottom: 0;
+    width: 2px;
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: -1px 0 2px rgba(0, 0, 0, 0.5);
+}
+
+/* --- VINYL RECORD --- */
+.vinyl-record {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    z-index: 1;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    
+    /* Grooves + glossy light reflection */
+    background: 
+        conic-gradient(
+            from 45deg,
+            transparent 0deg,
+            rgba(255, 255, 255, 0.14) 35deg,
+            transparent 70deg,
+            transparent 180deg,
+            rgba(255, 255, 255, 0.14) 215deg,
+            transparent 250deg
+        ),
+        repeating-radial-gradient(
+            circle at center,
+            #111111 0px,
+            #111111 2px,
+            #1f1f1f 3px,
+            #111111 4px
+        );
+
+    box-shadow: 4px 8px 20px rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* Slides out to the right */
+    transform: translateX(var(--slide-out));
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Center paper label (matched to your retro yellow) */
+.vinyl-label {
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    background-color: #F4C430;
+    border: 3px solid #111111;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: inset 0 0 0 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Spindle hole */
+.vinyl-hole {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #ffffff; /* Match your page background */
+    border: 2px solid #111111;
+}
+
+/* Granular background vinyl */
+#long-play-style::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    opacity: 0.25;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.50' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+.footer-style {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 0;
+   
+    background-color: #22333B;
+}
+
+.footer-style a{
+    text-decoration: none;
+}
+
+.footer-style p{
+    margin: 0;
+    text-align: center;
+    justify-content: center;
+    font-family: "Bellefair", serif;
+    font-size: 14pt;
+    color: #EAE0D5;
+}
+
+/* PROJECTS */
+
+.go-pj-btn {
+    background: linear-gradient(135deg, #2b2d42 0%, #1a1b26 100%);
+    font-family: "Bellefair", serif;
+    color: #EAE0D5;
+}
+
+#project-style {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px;
+}
+
+.project-grid-1,
+.project-grid-2 {
+    background-color: #EAE0D5;
+}
+
+.music-card {
+    max-width: 250px;
+    color: #5E503F;
+}
+
+#projects-text {
+    display: flex;
+    background-color: #EAE0D5;
+    font-family: "Redaction 20", serif;
+    justify-content: center;
+    align-items: center;
+    color: #C6AC8F;
+    -webkit-text-stroke: 3px #5E503F;
+    paint-order: stroke fill;
+    position: relative;
+}
+
+.projects-soundCloud {
+    background-color: #EAE0D5;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 0;
+    position: relative;
+}
+
+.projects-space {
+    display: flex;
+    position: relative;
+    flex: 1;
+    background-color: #EAE0D5;
+}
+
+/* Granular background: projects page */
+#projects-text::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    opacity: 0.25;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.20' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+.projects-soundCloud::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    opacity: 0.25;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.50' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+.projects-space::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    opacity: 0.25;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.10' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* ME SECTION */
+
+.me-background {
+    background-color: #EAE0D5;
+    position: relative;
+}
+
+.me-background::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    opacity: 0.25;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.90' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+.card {
+    background-color: #ECE6DF;
+    border: 1px solid #ECE6DF;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.mini-bio h5 {
+    font-family: "Bellefair", serif;
+    color: #5E503F;
+    font-size: 16pt;
+}
+
+.mini-bio p {
+    font-family: "Bellefair", serif;
+    color: #5E503F;
+    font-size: 12pt;
+}
+
+.full-bio-text {
+    font-family: "Bellefair", serif;
+    color: #5E503F;
+    padding: 40px;
+}
+
+/* SOCIAL MEDIA ICONS */
+
+.socialMedia {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 12px;
+}
+
+.socialMedia a {
+    color: #5E503F;
+    font-size: 1.25rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    transition: color 0.2s ease;
+}
+
+.socialMedia .bi-youtube,
+.socialMedia .bi-envelope-fill {
+    font-size: 1.4rem;
+}
+
+.socialMedia a:hover {
+    color: #22333B;
+}
+
+.bio-small-sections {
+    padding: 20px;
+    min-width: 350px;
+}
+
+/* Change the horizontal line across the bottom of the navbar */
+.nav-tabs {
+    border-bottom: 1px solid #C6AC8F; 
+}
+
+.nav-tabs .nav-link.active {
+    background-color: #C6AC8F;
+    border-color: #C6AC8F #C6AC8F #C6AC8F;
+}
+
+/* CONTACT SECTION */
+
+.contact-form {
+    background-color: #EAE0D5;
+    font-family: "Bellefair", serif;
+    color: #5E503F;
+}
+.send-message {
+    background-color: #22333B;
+    color: #EAE0D5;
+}
+
+.contact-form form {
+    max-width: 550px; /* Controls how wide the form gets on desktop */
+    width: 100%;      /* Lets it shrink smoothly on smaller screens */
+    margin: 0 auto;   /* Centers the form horizontally */
+}
+
+.contact-form {
+    background-color: #EAE0D5;
+    position: relative;
+    padding: 30px 20px;
+}
+
+.contact-form::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    opacity: 0.25;
+    mix-blend-mode: multiply;
+    background-size: 200px 200px;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.50' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+.projects-space-contact {
+    background-color: #EAE0D5;
+    position: relative;
+}
+
+.projects-space-contact::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    opacity: 0.25;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.20' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+.contact-title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* PHONE SCREEN RESPONSIVE */
+
+@media (max-width: 991px) {
+
+    /* --- NAV BAR --- */
+    .nav-tabs {
+        display: flex;
+        flex-wrap: nowrap;
+    }
+
+    .nav-tabs .nav-item {
+        flex: 1;
+        text-align: center;
+    }
+
+    .nav-link {
+        width: 100%;
+        margin: 5px 0 0 0;
+        padding: 8px 4px;
+        font-size: 13pt;
+    }
+
+    /* --- HOME PAGE --- */
+    .hero-style {
+        aspect-ratio: auto;
+        min-height: 46vh;
+        padding-bottom: 14%;
+    }
+
+    .hero-style h1 {
+        font-size: 28pt;
+        -webkit-text-stroke: 2px #111111;
+    }
+
+    .container-fluid:has(#long-play-style) {
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .row:has(#long-play-style) {
+        flex: 1 1 auto;
+        width: 100%;
+        margin: 0;
+    }
+
+    #long-play-style {
+        width: 100%;
+        min-height: 100%;
+        padding: 30px 15px;
+    }
+
+    .vinyl-wrapper {
+        width: 145px;
+        height: 145px;
+        --slide-out: 52px;
+    }
+
+    .vinyl-record {
+        width: 137px;
+        height: 137px;
+        top: 4px;
+        left: 4px;
+    }
+
+    .vinyl-label {
+        width: 46px;
+        height: 46px;
+    }
+
+    /* --- PROJECTS PAGE --- */
+    #projects-text {
+        padding-top: 35px;
+    }
+
+    /* --- ME PAGE --- */
+    .me-background {
+        padding: 30px 15px;
+    }
+
+    .me-background > .row{
+        display: flex;
+        flex-direction: column;
+    }
+
+    .me-background .col-4,
+    .me-background .col-8,
+    .me-background .col-4,
+    .me-background .col-8,
+    .bio-small-sections {
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+
+    .me-background .col-4,
+    .me-background .col-4 {
+        margin-bottom: 24px;
+    }
+
+    .full-bio-text {
+        padding: 15px 20px;
+    }
+
+    .bio-small-sections {
+        min-width: 0;
+        padding: 10px 15px;
+    }
+}
